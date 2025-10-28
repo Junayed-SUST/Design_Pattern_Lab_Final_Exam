@@ -1,0 +1,139 @@
+1.
+Identifying First Code smell:
+In the calculator.java file.
+ObjectOrientation Abusers
+These smells arise when objectoriented features are misused.
+
+If-else Statements
+Replace conditionals on type with polymorphism. 
+Its also break the Open–Closed Principle (OCP)
+Classes should be open for extension but closed for modification. I should be able to extend behavior without altering existing code.
+BAD:
+private Double calculateBiImpl() {
+        if (mode.equals(BiOperatorModes.normal)) {
+            return num2;
+        }
+        if (mode.equals(BiOperatorModes.add)) {
+            if (num2 != 0) {
+                return num1 + num2;
+            }
+
+            return num1;
+        }
+        if (mode.equals(BiOperatorModes.minus)) {
+            return num1 - num2;
+        }
+        if (mode.equals(BiOperatorModes.multiply)) {
+            return num1 * num2;
+        }
+        if (mode.equals(BiOperatorModes.divide)) {
+            return num1 / num2;
+        }
+        if (mode.equals(BiOperatorModes.xpowerofy)) {
+            return pow(num1,num2);
+        }
+
+        
+    }
+Then refector the code:
+abstract class calculateBiImpl{
+        public abstract double calculation();
+    }
+    class normal extends calculateBiImpl { 
+    public double calculation() { 
+        return num2; 
+    }
+
+}
+    class add extends calculateBiImpl { 
+    public double calculation() { 
+        return num1+num2;
+    }
+}
+    class minus extends calculateBiImpl { 
+    public double calculation() { 
+        return num1-num2; 
+    }
+}
+    class multiply extends calculateBiImpl { 
+    public double calculation() { 
+        return num1*num2; 
+    }
+}
+    class divide extends calculateBiImpl { 
+    public double calculation() { 
+        return num1/num2; 
+    }
+    }
+    class xpowerofy extends calculateBiImpl { 
+    public double calculation() { 
+        return pow(num1,num2); 
+    }
+}
+Second Code Smells:
+In the calculatortest.java file.
+
+Bloaters
+Bloaters are code artifacts that have grown too large. They decrease clarity and make maintenance harder.
+Large Class
+Large classes contain too many fields or methods. They are hard to understand and maintain. Splitting them into smaller classes improves cohesion and reduces complexity.
+Its also Break the Single Responsibility Principle (SRP)
+Each class or function should have one reason to change. Splitting responsibilities leads to small, focused classes.
+I comment down bad solution start line 111 and end line 214 and I refector this code its start line 13 and end line 103;
+
+2.
+Review the code structure and analyze I found there is scope to apply a design pattern to make the design cleaner and more maintainable.
+In the BufferedImageCustom.java file
+Problem Scenario: Without caching, reloading an image results in unnecessary network requests and we don’t want loaded full image untill we need.
+To Solve this problem I used Proxy Pattern
+Provides a placeholder to control access to another object, adding behavior such as caching, lazy loading or access control.
+Bad:
+*class BufferedImageCustom {
+   public Image imageReturn() 
+      throws IOException {
+      Image image;
+      
+      InputStream bis = getClass().getResourceAsStream("/resources/icon/icon.png");
+      BufferedImage bImage2 = ImageIO.read(bis);
+      image = bImage2;
+      
+      return image;
+}
+Applying Proxy Pattern then.
+Good:
+interface BufferedImageCustom {
+        void display();
+}
+class ImageProxy implements BufferedImageCustom {
+        private final String url;
+        private RealImage realImage;
+        public ImageProxy(String url) { this.url = "/resources/icon/icon.png"; }
+        public void display() {
+                if (realImage == null) realImage = new RealImage(url);
+                realImage.display();
+        }
+}
+
+Image image = new ImageProxy("/resources/icon/icon.png");
+// First call downloads
+image.display();
+// Second call uses cached RealImage
+image.display();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

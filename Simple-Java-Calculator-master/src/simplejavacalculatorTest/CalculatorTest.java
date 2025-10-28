@@ -1,16 +1,111 @@
 package simplejavacalculatorTest;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
 import static java.lang.Double.NaN;
-import java.lang.Math;
 
+import org.junit.jupiter.api.Assertions;
 
 import simplejavacalculator.Calculator;
+// Here My Found CodeSmell It is Large class and also break SRP principle
+//Splitting them into smaller classes improves cohesion and reduces complexity.
 
-class CalculatorTest {
-	
-	@Test
+abstract class CalculatorTest{
+	public void calculateTest();
+}
+
+
+class calculateBiNormalTest extends CalculatorTest {
+	public void calculateTest(){
+		Calculator calculator = new Calculator();
+		calculator.calculateBi(Calculator.BiOperatorModes.normal, 2.0);
+		Assertions.assertEquals(NaN, calculator.calculateBi(Calculator.BiOperatorModes.normal, 3.0));
+	}
+}
+class calculateBiAddTest extends CalculatorTest {
+	public void calculateTest(){
+		Calculator calculator = new Calculator();
+		calculator.calculateBi(Calculator.BiOperatorModes.add, 3.0);
+		Assertions.assertEquals(5.5, calculator.calculateBi(Calculator.BiOperatorModes.normal, 2.5));
+	}
+}
+class calculateBiMinusTest extends CalculatorTest {
+	public void calculateTest(){
+		Calculator calculator = new Calculator();
+		calculator.calculateBi(Calculator.BiOperatorModes.minus, 3.1415);
+		Assertions.assertEquals(2.0415, calculator.calculateBi(Calculator.BiOperatorModes.normal, 1.1));
+	}
+}
+class calculateBiDivideTest extends CalculatorTest {
+	public void calculateTest(){
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(0.10, calculator.calculateMono(Calculator.MonoOperatorModes.oneDividedBy, 10.0));
+	}
+}
+class calculateEqualTest extends CalculatorTest {
+	public void calculateTest(){
+		Calculator calculator = new Calculator();
+		calculator.calculateBi(Calculator.BiOperatorModes.add, 6.4);
+		calculator.calculateBi(Calculator.BiOperatorModes.add, 2.0);
+		Assertions.assertEquals(11.4, calculator.calculateEqual(3.0));
+	}
+}
+class resetTest extends CalculatorTest {
+	public void calculateTest(){
+		Calculator calculator = new Calculator();
+		calculator.calculateBi(Calculator.BiOperatorModes.add, 6.4);
+		Assertions.assertEquals(8.4, calculator.calculateBi(Calculator.BiOperatorModes.add, 2.0));
+		Assertions.assertEquals(NaN, calculator.reset());
+	}
+}
+class CalculateMonoSquareTest extends CalculatorTest {
+	public void calculateTest(){
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(9.0, calculator.calculateMono(Calculator.MonoOperatorModes.square, 3.0));
+	}
+}
+class CalculateMonoSinTest  extends CalculatorTest {
+	public void CalculateTest() {
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(0.5, calculator.calculateMono(Calculator.MonoOperatorModes.sin, java.lang.Math.PI / 6), 0.0000000001);
+	}
+}
+class CalculateMonoCosTest  extends CalculatorTest {
+	public void CalculateTest() {
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(0.5, calculator.calculateMono(Calculator.MonoOperatorModes.cos, java.lang.Math.PI / 6), 0.0000000001);
+	}
+}
+class CalculateMonoTanTest  extends CalculatorTest {
+	public void CalculateTest() {
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(0.5, calculator.calculateMono(Calculator.MonoOperatorModes.tan, java.lang.Math.PI / 6), 0.0000000001);
+	}
+}
+class CalculateMonoLogTest  extends CalculatorTest {
+	public void CalculateTest() {
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(2.0, calculator.calculateMono(Calculator.MonoOperatorModes.log, 100.0));
+	}
+}
+class CalculateMonoRateTest  extends CalculatorTest {
+	public void CalculateTest() {
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(2.0, calculator.calculateMono(Calculator.MonoOperatorModes.rate, 100.0));
+	}
+}
+class CalculateMonoAbsTest  extends CalculatorTest {
+	public void CalculateTest() {
+		Calculator calculator = new Calculator();
+		Assertions.assertEquals(3.0, calculator.calculateMono(Calculator.MonoOperatorModes.abs, -3.0));
+		Assertions.assertEquals(3.0, calculator.calculateMono(Calculator.MonoOperatorModes.abs, 3.0));
+	}
+}
+
+
+
+
+
+	//this is BAD example code
+	/*@Test
 	void calculateBiNormalTest() {
 		Calculator calculator = new Calculator();
 		calculator.calculateBi(Calculator.BiOperatorModes.normal, 2.0);
@@ -115,5 +210,6 @@ class CalculatorTest {
 		Assertions.assertEquals(3.0, calculator.calculateMono(Calculator.MonoOperatorModes.abs, -3.0));
 		Assertions.assertEquals(3.0, calculator.calculateMono(Calculator.MonoOperatorModes.abs, 3.0));
 	}
+		*/
 
-}
+
